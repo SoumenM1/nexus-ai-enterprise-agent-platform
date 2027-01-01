@@ -1,0 +1,9 @@
+from typing import TypedDict
+
+
+class AgentState(TypedDict, total=False):
+    question: str
+    context: str
+    route: str
+    answer: str
+    citations: list[dict]

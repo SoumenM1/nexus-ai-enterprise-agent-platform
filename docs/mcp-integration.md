@@ -1,0 +1,2 @@
+# MCP integration
+The separate MCP server exposes `list_sample_customers` and `get_service_status` as read-only demo tools plus `nexus://about`. It uses fictional data. The agent API currently describes action capabilities but does not execute arbitrary MCP calls. Connect a vetted MCP client and tool allowlist before enabling agent invocation; require user confirmation for writes, audit every call and enforce per-user permissions.

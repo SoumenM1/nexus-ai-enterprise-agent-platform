@@ -1,0 +1,3 @@
+'use client'; import Link from 'next/link'; import {usePathname} from 'next/navigation'; import {clearToken} from '@/lib/api';
+const links=[['/dashboard','Overview'],['/dashboard/chat','Chat'],['/dashboard/knowledge','Knowledge'],['/dashboard/agents','Agents'],['/dashboard/analytics','Analytics'],['/settings','Settings']];
+export default function Shell({children}:{children:React.ReactNode}){const path=usePathname();return <div className="shell"><aside className="sidebar"><div className="brand">Nexus<span>AI</span></div><nav className="nav">{links.map(([href,label])=><Link className={path===href?'active':''} key={href} href={href}>{label}</Link>)}<a href="/login" onClick={()=>clearToken()}>Sign out</a></nav></aside><main className="main">{children}</main></div>}

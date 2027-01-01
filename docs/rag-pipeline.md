@@ -1,0 +1,2 @@
+# RAG pipeline
+Upload → extract TXT/MD/CSV/JSON/PDF/DOCX → normalize and chunk → SentenceTransformer embeddings → store chunks scoped to user → cosine retrieval → add source-labelled context to model prompt → return source filenames. Baseline uses JSON vectors for portability. For production scale, migrate to pgvector native vectors, add HNSW/IVFFlat indexes, async ingestion jobs, document versioning, parser isolation, OCR, ACL filters and retrieval evaluation.

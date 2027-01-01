@@ -1,0 +1,12 @@
+"""Initial NexusAI schema"""
+from alembic import op
+import sqlalchemy as sa
+revision='0001_initial'; down_revision=None; branch_labels=None; depends_on=None
+def upgrade():
+    op.create_table('users',sa.Column('id',sa.String(36),primary_key=True),sa.Column('email',sa.String(320),nullable=False),sa.Column('full_name',sa.String(120),nullable=False),sa.Column('password_hash',sa.String(255),nullable=False),sa.Column('is_active',sa.Boolean(),nullable=False),sa.Column('created_at',sa.DateTime(timezone=True),nullable=False)); op.create_index('ix_users_email','users',['email'],unique=True)
+    op.create_table('conversations',sa.Column('id',sa.String(36),primary_key=True),sa.Column('user_id',sa.String(36),sa.ForeignKey('users.id',ondelete='CASCADE'),nullable=False),sa.Column('title',sa.String(200),nullable=False),sa.Column('created_at',sa.DateTime(timezone=True),nullable=False)); op.create_index('ix_conversations_user_id','conversations',['user_id'])
+    op.create_table('messages',sa.Column('id',sa.String(36),primary_key=True),sa.Column('conversation_id',sa.String(36),sa.ForeignKey('conversations.id',ondelete='CASCADE'),nullable=False),sa.Column('role',sa.String(20),nullable=False),sa.Column('content',sa.Text(),nullable=False),sa.Column('created_at',sa.DateTime(timezone=True),nullable=False)); op.create_index('ix_messages_conversation_id','messages',['conversation_id'])
+    op.create_table('documents',sa.Column('id',sa.String(36),primary_key=True),sa.Column('user_id',sa.String(36),sa.ForeignKey('users.id',ondelete='CASCADE'),nullable=False),sa.Column('filename',sa.String(255),nullable=False),sa.Column('content_type',sa.String(120),nullable=False),sa.Column('status',sa.String(30),nullable=False),sa.Column('created_at',sa.DateTime(timezone=True),nullable=False)); op.create_index('ix_documents_user_id','documents',['user_id'])
+    op.create_table('document_chunks',sa.Column('id',sa.String(36),primary_key=True),sa.Column('document_id',sa.String(36),sa.ForeignKey('documents.id',ondelete='CASCADE'),nullable=False),sa.Column('user_id',sa.String(36),sa.ForeignKey('users.id',ondelete='CASCADE'),nullable=False),sa.Column('content',sa.Text(),nullable=False),sa.Column('embedding_json',sa.Text(),nullable=False),sa.Column('chunk_index',sa.Integer(),nullable=False)); op.create_index('ix_document_chunks_user_id','document_chunks',['user_id'])
+def downgrade():
+    for t in ['document_chunks','documents','messages','conversations','users']: op.drop_table(t)

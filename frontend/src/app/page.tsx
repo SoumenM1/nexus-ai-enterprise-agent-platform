@@ -1,0 +1,1 @@
+import Link from 'next/link'; export default function Home(){return <main className="main"><div className="brand">Nexus<span style={{color:'#20d6a0'}}>AI</span></div><h1>Intelligent work, powered by agents.</h1><p className="muted">A workspace for business knowledge, AI chat and agent workflows.</p><Link className="btn" href="/login">Open workspace</Link></main>}
